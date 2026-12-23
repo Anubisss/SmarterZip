@@ -5,10 +5,8 @@ The project is not publicly deployed by me, so if you’d like to use it, you’
 
 ### Features
 
-- Login page
-  - You can log in with your Zipato account
-- System selection page
-  - Allows to choose from multiple systems
+- Automatic login
+  - The server logs in to Zipato and selects the system based on the configuration, there is no login page
 - Home page (rooms & devices)
   - Lamps
     - Toggle lamps on/off
@@ -34,8 +32,8 @@ Since this a personal project and Zipato doesn't have API documentation there we
 
 - No thermostat support. My thermostats stopped sending data to the cloud (no idea why), so implementing this feature wasn’t feasible.
 - Shutters can't be stopped mid-operation. I wasn't able to figure out how to implement this (maybe it's not possible).
-- Single account and system support only, even though it looks it supports multiple.
-- Single login across devices. Logging in on one device removes the need to login on others, as the server stores the authentication cookie.
+- Single account and system support only.
+- No authentication. Anyone who can reach the web client can control the devices, so use it only in a trusted internal network.
 
 ### Used technologies
 
@@ -44,8 +42,6 @@ Since this a personal project and Zipato doesn't have API documentation there we
 
 ### Screenshots
 
-![Login](1.png)
-![System selection](2.png)
 ![Home - rooms & devices](3.png)
 ![Mobile](4.png)
 ![Tablet](5.png)
@@ -75,6 +71,8 @@ Configure the DB path in .env
 
 - create the .env file from .env.example
 - configure DATABASE_PATH
+- configure ZIPATO_EMAIL and ZIPATO_PASSWORD (your Zipato account)
+- configure ZIPATO_SYSTEM_UUID (if it's wrong, the available systems are logged by the server)
 
 Install dependencies
 
@@ -100,7 +98,7 @@ npm start
 Configuration
 
 - Set it up similarly API & web client
-- Ensure SCHEDULER_LOGIN\_\* variables match those used for logging into the web client
+- The ZIPATO\_\* variables aren't needed, since the scheduler uses the API
 
 Dev mode
 
@@ -126,9 +124,9 @@ CONFIG_PATH=/Users/abc/dev/smarterzip-config \
 DATABASE_DIR=/Users/abc/dev/databases \
 DATABASE_FILENAME=SmarterZip.sqlite3 \
 DATABASE_LOGGING_ENABLED=false \
-SCHEDULER_LOGIN_EMAIL=mai@l.com \
-SCHEDULER_LOGIN_PASSWORD=pass \
-SCHEDULER_LOGIN_SYSTEM_UUID=id-ad-f \
+ZIPATO_EMAIL=mai@l.com \
+ZIPATO_PASSWORD=pass \
+ZIPATO_SYSTEM_UUID=id-ad-f \
 docker-compose up --build -d
 ```
 
@@ -148,6 +146,9 @@ docker run -d \
   -e API_URL=http://localhost:3000/api \
   -e DATABASE_PATH=/app/db/SmarterZip.sqlite3 \
   -e DATABASE_LOGGING_ENABLED=false \
+  -e ZIPATO_EMAIL=mai@l.com \
+  -e ZIPATO_PASSWORD=pass \
+  -e ZIPATO_SYSTEM_UUID=id-ad-f \
   -v /Users/abc/dev/databases:/app/db \
   -v /Users/abc/dev/smarterzip-config:/app/config \
   -p 6613:3000 \
@@ -159,9 +160,6 @@ docker run -d \
   -e DATABASE_PATH=/app/db/SmarterZip.sqlite3 \
   -e DATABASE_LOGGING_ENABLED=false \
   -e API_URL=http://localhost:6613/api \
-  -e SCHEDULER_LOGIN_EMAIL=mai@l.com \
-  -e SCHEDULER_LOGIN_PASSWORD=pass \
-  -e SCHEDULER_LOGIN_SYSTEM_UUID=id-ad-f \
   -v /Users/abc/dev/databases:/app/db \
   ghcr.io/anubisss/smarterzip-scheduler:latest
 ```

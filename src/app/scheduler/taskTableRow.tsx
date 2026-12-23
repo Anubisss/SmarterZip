@@ -37,7 +37,7 @@ const TaskTableRow: FC<Props> = ({ task, device, onDelete, onToggleActive, onEdi
       className={`border-b hover:bg-gray-50 dark:border-gray-700 dark:hover:bg-gray-700 ${
         isActive
           ? 'bg-white dark:bg-gray-800'
-          : 'bg-gray-100 text-gray-400 dark:bg-gray-900 dark:text-gray-500'
+          : 'bg-gray-100 text-gray-400 dark:bg-gray-800 dark:text-gray-500'
       }`}
       key={task.id}
     >

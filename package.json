@@ -12,7 +12,8 @@
     "lint": "eslint",
     "lint:dockerfiles": "docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < src/app/Dockerfile && docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < src/scheduler/Dockerfile",
     "type-check": "tsc --noEmit && tsc -p tsconfig.scheduler.json --noEmit",
-    "check-all": "rm -rf .next && npm run lint && npm run type-check && npm run prettier && npm run build && npm run scheduler:build && npm audit --audit-level=high && npm run test && npm run lint:dockerfiles",
+    "audit": "npm audit --audit-level=high && npm --prefix src/scheduler audit --audit-level=high",
+    "check-all": "rm -rf .next && npm run lint && npm run type-check && npm run prettier && npm run build && npm run scheduler:build && npm run audit && npm run test && npm run lint:dockerfiles",
     "prepare": "husky || true",
     "prettier": "prettier --check .",
     "test": "TZ=UTC jest",
@@ -61,5 +62,10 @@
     "tsx": "^4.22.0",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.59.3"
+  },
+  "overrides": {
+    "glob@>=9": "^14.0.9",
+    "minimatch@>=7": "^11.0.8",
+    "parse5": "^8.1.1"
   }
 }

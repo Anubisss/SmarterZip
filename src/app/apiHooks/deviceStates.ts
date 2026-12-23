@@ -8,17 +8,11 @@ import { REFRESH_ALL_DEVICE_STATES_INTERVAL } from './lib/constants';
 import { getDeviceState, getDeviceStates } from './lib/fetchApi';
 import { HttpError } from './lib/httpError';
 
-export const useDeviceStates = ({
-  enabled = true,
-  refreshEnabled = false,
-  refetchOnWindowFocus = true,
-}: { enabled?: boolean; refreshEnabled?: boolean; refetchOnWindowFocus?: boolean } = {}) => {
+export const useDeviceStates = ({ refreshEnabled = false }: { refreshEnabled?: boolean } = {}) => {
   return useQuery<DeviceState[]>({
     queryKey: ['deviceStates'],
     queryFn: getDeviceStates,
-    enabled,
     refetchInterval: refreshEnabled ? REFRESH_ALL_DEVICE_STATES_INTERVAL : false,
-    refetchOnWindowFocus,
   });
 };
 

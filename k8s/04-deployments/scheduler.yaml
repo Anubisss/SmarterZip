@@ -20,8 +20,6 @@ spec:
           envFrom:
             - configMapRef:
                 name: smarterzip-config
-            - secretRef:
-                name: smarterzip-secrets
           volumeMounts:
             - name: db-volume
               mountPath: /app/db

@@ -1,16 +1,13 @@
 import { NextResponse } from 'next/server';
 
+import createErrorResponse from '@/app/api/lib/createErrorResponse';
 import getDevices from './getDevices';
 
 export const GET = async () => {
   try {
     const devices = await getDevices();
     return NextResponse.json(devices);
-  } catch (ex: any) {
-    if (ex.response && ex.response.status) {
-      return NextResponse.json({}, { status: ex.response.status });
-    } else {
-      return NextResponse.json({ error: 'Unhandled error' }, { status: 500 });
-    }
+  } catch (ex) {
+    return createErrorResponse(ex);
   }
 };

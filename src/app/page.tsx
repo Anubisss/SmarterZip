@@ -57,14 +57,14 @@ const Home = () => {
             </div>
           )}
         </div>
-        {showLoadingIndicator && (
+        {!hasError && showLoadingIndicator && (
           <div className="flex items-center justify-center">
             <div className="h-16 w-16 animate-spin rounded-full border-t-4 border-blue-500"></div>
           </div>
         )}
-        {!showLoadingIndicator && hasError && (
+        {hasError && (
           <p className="text-center text-xl text-red-500">
-            Can&apos;t load the systems. Try reload.
+            Can&apos;t load the devices. Try reload.
           </p>
         )}
         {!showLoadingIndicator && !hasError && (
