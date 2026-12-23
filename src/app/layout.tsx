@@ -4,6 +4,7 @@ import React from 'react';
 
 import './globals.css';
 
+import SimulationBanner from './components/simulationBanner';
 import Providers from './providers/providers';
 
 const inter = Inter({ subsets: ['latin'] });
@@ -20,7 +21,10 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body className={inter.className}>
-        <Providers>{children}</Providers>
+        <Providers>
+          <SimulationBanner />
+          {children}
+        </Providers>
       </body>
     </html>
   );

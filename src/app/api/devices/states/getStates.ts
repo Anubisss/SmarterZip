@@ -1,19 +1,9 @@
 import { State } from '@/lib/types';
-import ZIPATO_URLS from '../../constants/zipatoUrls';
-import ZipatoClient from '../../lib/zipatoClient';
+import isSimulationEnabled from '../../lib/isSimulationEnabled';
+import { getSimulatedStates } from '../../lib/simulation';
+import { getZipatoStates } from '../../lib/zipatoStates';
 
-const getStates = async (): Promise<State[]> => {
-  const res = await ZipatoClient.getInstance().getClient().get(ZIPATO_URLS.getAttributeValues);
-
-  const states: State[] = res.data.map((s: State) => ({
-    uuid: s.uuid,
-    value: {
-      value: s.value.value,
-      timestamp: s.value.timestamp,
-    },
-  }));
-
-  return states;
-};
+const getStates = async (): Promise<State[]> =>
+  isSimulationEnabled() ? getSimulatedStates() : getZipatoStates();
 
 export default getStates;

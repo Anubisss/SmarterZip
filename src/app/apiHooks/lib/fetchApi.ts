@@ -16,3 +16,4 @@ export const getDevices = () => fetchJson<Device[]>(`${getBaseUrl()}/devices`);
 export const getDeviceStates = () => fetchJson<DeviceState[]>(`${getBaseUrl()}/devices/states`);
 export const getDeviceState = (stateUuid: string) =>
   fetchJson<DeviceState>(`${getBaseUrl()}/devices/states/${stateUuid}`);
+export const getSimulation = () => fetchJson<{ enabled: boolean }>(`${getBaseUrl()}/simulation`);

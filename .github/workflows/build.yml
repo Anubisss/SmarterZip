@@ -31,7 +31,7 @@ jobs:
         run: npm run build && npm run scheduler:build
 
       - name: Audit
-        run: npm run audit
+        run: npm audit --audit-level=high && npm --prefix src/scheduler audit --audit-level=high
 
       - name: Run tests
         run: npm run test

@@ -8,3 +8,4 @@ data:
   DATABASE_PATH: '/app/db/SmarterZip.sqlite3'
   DATABASE_LOGGING_ENABLED: 'false'
   API_URL: 'http://web:3000/api'
+  SIMULATION_MODE: 'false'

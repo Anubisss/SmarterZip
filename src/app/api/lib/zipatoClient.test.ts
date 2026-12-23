@@ -95,6 +95,8 @@ beforeEach(() => {
   bodies = [];
   onData = null;
   global.zipatoClient = undefined;
+  // It can be turned on in the local .env file.
+  delete process.env.SIMULATION_MODE;
   process.env.ZIPATO_EMAIL = EMAIL;
   process.env.ZIPATO_PASSWORD = PASSWORD;
   process.env.ZIPATO_SYSTEM_UUID = SYSTEM_UUID;

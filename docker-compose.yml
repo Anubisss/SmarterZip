@@ -13,6 +13,7 @@ services:
       - ZIPATO_EMAIL=${ZIPATO_EMAIL}
       - ZIPATO_PASSWORD=${ZIPATO_PASSWORD}
       - ZIPATO_SYSTEM_UUID=${ZIPATO_SYSTEM_UUID}
+      - SIMULATION_MODE=${SIMULATION_MODE:-false}
     volumes:
       - ${DATABASE_DIR}:/app/db
       - ${CONFIG_PATH}:/app/config

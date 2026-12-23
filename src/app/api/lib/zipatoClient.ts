@@ -2,6 +2,7 @@ import axios, { AxiosInstance, isAxiosError } from 'axios';
 import { wrapper } from 'axios-cookiejar-support';
 import { CookieJar } from 'tough-cookie';
 
+import isSimulationEnabled from './isSimulationEnabled';
 import zipatoLogin from './zipatoLogin';
 import { ZipatoLoginError } from './zipatoLoginError';
 
@@ -32,6 +33,10 @@ class ZipatoClient {
     this.loginClient = wrapper(axios.create({ ...config, timeout: LOGIN_TIMEOUT }));
 
     this.client.interceptors.request.use(async (requestConfig) => {
+      // The last line of defense, the simulation must never change the real devices.
+      if (isSimulationEnabled() && requestConfig.method?.toLowerCase() !== 'get') {
+        throw new Error(`Not allowed in simulation mode: ${requestConfig.method}`);
+      }
       requestConfig.zipatoSession = this.session ?? (await this.ensureLoggedIn());
       return requestConfig;
     });

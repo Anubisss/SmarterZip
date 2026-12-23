@@ -113,6 +113,22 @@ npm run scheduler:build
 npm run scheduler:prod
 ```
 
+### Simulation mode
+
+Set `SIMULATION_MODE=true` for the API & web client to try things out without touching the real devices.
+
+```
+sqlite3 /tmp/simulation.sqlite3 "VACUUM;"
+SIMULATION_MODE=true DATABASE_PATH=/tmp/simulation.sqlite3 npm run dev
+```
+
+- Rooms, devices and the initial states are read from Zipato (so the ZIPATO\_\* variables are still needed), after that every change happens only in the memory
+- Every request is delayed as if Zipato had to respond (0.3 second for reading, 0.2 second for changing a state)
+- Lamps change 0.5 second after that, shutters move gradually (20 seconds between 0% and 100%) and can be stopped
+- The simulated states are lost when the server restarts
+- The web client shows a banner while the simulation is on
+- The scheduler uses the API, so it controls the simulated devices too. Use a separate database for the simulation (both for the web and the scheduler), otherwise your real tasks are marked as executed for today
+
 ### Docker
 
 Build images locally via compose and start them.

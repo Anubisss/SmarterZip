@@ -12,7 +12,7 @@
     "lint": "eslint",
     "lint:dockerfiles": "docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < src/app/Dockerfile && docker run --rm -i hadolint/hadolint hadolint --failure-threshold warning - < src/scheduler/Dockerfile",
     "type-check": "tsc --noEmit && tsc -p tsconfig.scheduler.json --noEmit",
-    "audit": "npm audit --audit-level=high && npm --prefix src/scheduler audit --audit-level=high",
+    "audit": "npm audit && npm --prefix src/scheduler audit",
     "check-all": "rm -rf .next && npm run lint && npm run type-check && npm run prettier && npm run build && npm run scheduler:build && npm run audit && npm run test && npm run lint:dockerfiles",
     "prepare": "husky || true",
     "prettier": "prettier --check .",
