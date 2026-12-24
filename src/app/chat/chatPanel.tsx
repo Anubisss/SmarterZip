@@ -18,7 +18,6 @@ interface Props {
 const ChatPanel: FC<Props> = ({ url, isOpen, onClose }) => {
   const { greeting, messages, isConnected, isWaiting, error, send, clear } = useChat(url);
   const [text, setText] = useState('');
-  const inputRef = useRef<HTMLInputElement>(null);
   const endRef = useRef<HTMLDivElement>(null);
 
   const canSend = isConnected && !isWaiting;
@@ -41,12 +40,6 @@ const ChatPanel: FC<Props> = ({ url, isOpen, onClose }) => {
       endRef.current?.scrollIntoView({ block: 'nearest' });
     }
   }, [isOpen, greeting, messages, isWaiting, error]);
-
-  useEffect(() => {
-    if (isOpen && !isWaiting) {
-      inputRef.current?.focus();
-    }
-  }, [isOpen, isWaiting]);
 
   const sendText = async (textToSend: string) => {
     const isAnswered = await send(textToSend);
@@ -140,7 +133,6 @@ const ChatPanel: FC<Props> = ({ url, isOpen, onClose }) => {
         className="flex items-center border-t border-gray-300 p-3 dark:border-gray-600"
       >
         <input
-          ref={inputRef}
           value={text}
           onChange={(e) => setText(e.target.value)}
           maxLength={MAX_TEXT_LENGTH}
