@@ -126,9 +126,11 @@ Configuration (`.env`)
 - `GEMINI_API_KEY` - can be created in [Google AI Studio](https://aistudio.google.com/api-keys)
 - `GEMINI_MODEL` - optional, `gemini-3.5-flash-lite` by default
 - `AGENT_PORT` - optional, the agent listens on this port, 6614 by default
-- `AGENT_URL` - optional, only for the API & web client: the address of the agent behind a reverse proxy, e.g. `https://smarterzip-agent.example.com`
+- `AGENT_URL` - only for the API & web client: the address of the agent behind a reverse proxy, e.g. `https://smarterzip-agent.example.com`
 
-Without `GEMINI_API_KEY` the agent does nothing and the chat isn't shown. The API & web client needs `GEMINI_API_KEY` and `AGENT_PORT` too, but the key is never sent to the browser.
+The chat is shown only if `AGENT_PORT` or `AGENT_URL` is configured for the API & web client (`AGENT_URL` is used if both are). With `AGENT_PORT` the browser connects to the hostname of the web client on that port.
+
+Without `GEMINI_API_KEY` the agent does nothing. Only the agent needs the key.
 
 The prompt can be customized with an optional `config/agentPrompt.md` file (see `config/agentPrompt.md.example`), e.g. the language, nicknames of the devices or special behaviour.
 
@@ -186,7 +188,7 @@ ZIPATO_SYSTEM_UUID=id-ad-f \
 docker-compose up --build -d
 ```
 
-To enable the AI chat add `GEMINI_API_KEY` too (and `AGENT_PORT` if 6614 isn't suitable).
+To enable the AI chat add `GEMINI_API_KEY` and `AGENT_PORT` (e.g. 6614) too.
 
 ## Docker (pre-built)
 
@@ -208,7 +210,7 @@ docker run -d \
   -e ZIPATO_EMAIL=mai@l.com \
   -e ZIPATO_PASSWORD=pass \
   -e ZIPATO_SYSTEM_UUID=id-ad-f \
-  -e GEMINI_API_KEY=key \
+  -e AGENT_PORT=6614 \
   -v /Users/abc/dev/databases:/app/db \
   -v /Users/abc/dev/smarterzip-config:/app/config \
   -p 6613:3000 \
@@ -233,7 +235,7 @@ docker run -d \
   ghcr.io/anubisss/smarterzip-agent:latest
 ```
 
-`API_URL` of the agent has to be reachable from its container (e.g. the IP address of the host). Leave out `GEMINI_API_KEY` and the agent if the AI chat isn't needed.
+`API_URL` of the agent has to be reachable from its container (e.g. the IP address of the host). Leave out `AGENT_PORT` and the agent if the AI chat isn't needed.
 
 ## Kubernetes / minikube
 

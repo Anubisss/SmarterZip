@@ -15,7 +15,8 @@ const Chat: FC = () => {
   // It stays connected after closing, so a pending answer isn't lost.
   const [wasOpened, setWasOpened] = useState(false);
 
-  if (!data?.port) {
+  const url = data?.url ?? (data?.port ? getDefaultUrl(data.port) : null);
+  if (!url) {
     return null;
   }
 
@@ -36,13 +37,7 @@ const Chat: FC = () => {
           <LuMessageCircle />
         </button>
       )}
-      {wasOpened && (
-        <ChatPanel
-          url={data.url ?? getDefaultUrl(data.port)}
-          isOpen={isOpen}
-          onClose={() => setIsOpen(false)}
-        />
-      )}
+      {wasOpened && <ChatPanel url={url} isOpen={isOpen} onClose={() => setIsOpen(false)} />}
     </>
   );
 };

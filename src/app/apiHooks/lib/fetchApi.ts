@@ -3,9 +3,9 @@ import { ScheduledTaskDTO } from '@/app/scheduler/types';
 import fetchJson from './fetchJson';
 
 export interface AgentInfo {
-  // Null when the chat isn't available.
+  // The chat isn't available when both of them are null.
   port: number | null;
-  // Only configured when the agent isn't reachable on the hostname of the web client with the port.
+  // Needed when the agent isn't reachable on the hostname of the web client with the port.
   url: string | null;
 }
 

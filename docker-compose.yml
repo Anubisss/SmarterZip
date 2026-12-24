@@ -14,9 +14,8 @@ services:
       - ZIPATO_PASSWORD=${ZIPATO_PASSWORD}
       - ZIPATO_SYSTEM_UUID=${ZIPATO_SYSTEM_UUID}
       - SIMULATION_MODE=${SIMULATION_MODE:-false}
-      - AGENT_PORT=${AGENT_PORT:-6614}
+      - AGENT_PORT=${AGENT_PORT:-}
       - AGENT_URL=${AGENT_URL:-}
-      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
     volumes:
       - ${DATABASE_DIR}:/app/db
       - ${CONFIG_PATH}:/app/config
