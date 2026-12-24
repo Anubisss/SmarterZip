@@ -1,0 +1,9 @@
+{
+  "name": "smarterzip-agent",
+  "private": true,
+  "dependencies": {
+    "@google/genai": "^3.12.0",
+    "axios": "^1.16.1",
+    "socket.io": "^4.8.4"
+  }
+}

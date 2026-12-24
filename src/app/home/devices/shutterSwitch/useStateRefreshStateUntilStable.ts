@@ -8,13 +8,16 @@ import { Device } from '../../types';
 const REFRESH_TICKS = 3;
 const REFRESH_INTERVAL = 3500;
 
+// Remembers the moving shutters when the user leaves the page, so the refresh continues after coming back.
+const movingShutters = new Set<string>();
+
 interface UseStateRefreshStateUntilStableProps {
   device: Device;
 }
 
 const useStateRefreshStateUntilStable = ({ device }: UseStateRefreshStateUntilStableProps) => {
   const [previousStates, setPreviousStates] = useState<string[]>([]);
-  const [shouldPoll, setShouldPoll] = useState(false);
+  const [shouldPoll, setShouldPoll] = useState(() => movingShutters.has(device.stateUuid));
 
   const { data: currentState } = useDeviceState(
     device.stateUuid,
@@ -35,11 +38,13 @@ const useStateRefreshStateUntilStable = ({ device }: UseStateRefreshStateUntilSt
 
   useEffect(() => {
     if (previousStates.length === REFRESH_TICKS && new Set(previousStates).size === 1) {
+      movingShutters.delete(device.stateUuid);
       setShouldPoll(false);
     }
-  }, [previousStates]);
+  }, [previousStates, device.stateUuid]);
 
   const startRefresh = () => {
+    movingShutters.add(device.stateUuid);
     setPreviousStates([]);
     setShouldPoll(true);
   };

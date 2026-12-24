@@ -14,6 +14,9 @@ services:
       - ZIPATO_PASSWORD=${ZIPATO_PASSWORD}
       - ZIPATO_SYSTEM_UUID=${ZIPATO_SYSTEM_UUID}
       - SIMULATION_MODE=${SIMULATION_MODE:-false}
+      - AGENT_PORT=${AGENT_PORT:-6614}
+      - AGENT_URL=${AGENT_URL:-}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
     volumes:
       - ${DATABASE_DIR}:/app/db
       - ${CONFIG_PATH}:/app/config
@@ -31,4 +34,21 @@ services:
       - API_URL=${API_URL}
     volumes:
       - ${DATABASE_DIR}:/app/db
+    restart: unless-stopped
+
+  agent:
+    build:
+      context: .
+      dockerfile: ./src/agent/Dockerfile
+    depends_on:
+      - web
+    ports:
+      - "${AGENT_PORT:-6614}:${AGENT_PORT:-6614}"
+    environment:
+      - AGENT_PORT=${AGENT_PORT:-6614}
+      - API_URL=${API_URL}
+      - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_MODEL=${GEMINI_MODEL:-}
+    volumes:
+      - ${CONFIG_PATH}:/app/config
     restart: unless-stopped

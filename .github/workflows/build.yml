@@ -28,10 +28,10 @@ jobs:
         run: npm run lint && npm run prettier
 
       - name: Build
-        run: npm run build && npm run scheduler:build
+        run: npm run build && npm run scheduler:build && npm run agent:build
 
       - name: Audit
-        run: npm audit --audit-level=high && npm --prefix src/scheduler audit --audit-level=high
+        run: npm audit --audit-level=high && npm --prefix src/scheduler audit --audit-level=high && npm --prefix src/agent audit --audit-level=high
 
       - name: Run tests
         run: npm run test
@@ -55,6 +55,14 @@ jobs:
         uses: docker/metadata-action@v5
         with:
           images: ghcr.io/${{ github.repository_owner }}/smarterzip-scheduler
+          tags: |
+            type=raw,value=latest
+
+      - name: Docker meta agent
+        id: docker-meta-agent
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/smarterzip-agent
           tags: |
             type=raw,value=latest
 
@@ -82,3 +90,12 @@ jobs:
           file: src/scheduler/Dockerfile
           push: true
           tags: ${{ steps.docker-meta-scheduler.outputs.tags }}
+
+      - name: Build and push agent Docker image
+        uses: docker/build-push-action@v6
+        with:
+          platforms: linux/amd64
+          context: .
+          file: src/agent/Dockerfile
+          push: true
+          tags: ${{ steps.docker-meta-agent.outputs.tags }}

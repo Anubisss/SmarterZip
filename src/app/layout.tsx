@@ -4,6 +4,7 @@ import React from 'react';
 
 import './globals.css';
 
+import Chat from './chat/chat';
 import SimulationBanner from './components/simulationBanner';
 import Providers from './providers/providers';
 
@@ -24,6 +25,7 @@ export default function RootLayout({
         <Providers>
           <SimulationBanner />
           {children}
+          <Chat />
         </Providers>
       </body>
     </html>

@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agent
+  namespace: smarterzip
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: agent
+  template:
+    metadata:
+      labels:
+        app: agent
+    spec:
+      containers:
+        - name: agent
+          image: smarterzip-agent:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 30614
+          envFrom:
+            - configMapRef:
+                name: smarterzip-config
+          env:
+            - name: GEMINI_API_KEY
+              valueFrom:
+                secretKeyRef:
+                  name: smarterzip-secrets
+                  key: GEMINI_API_KEY
+                  optional: true
+          resources:
+            requests:
+              memory: '64Mi'
+              cpu: '100m'
+            limits:
+              memory: '256Mi'
+              cpu: '250m'

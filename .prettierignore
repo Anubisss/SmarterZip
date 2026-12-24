@@ -1,2 +1,3 @@
 .github/workflows/
 docker-compose.yml
+*.md

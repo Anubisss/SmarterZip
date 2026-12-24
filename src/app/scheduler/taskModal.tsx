@@ -130,7 +130,7 @@ const TaskModal: FC<Props> = ({ isOpen, onClose, rooms, devices, editTask }) => 
       : undefined;
 
   return (
-    <div className="fixed inset-0 flex items-center justify-center bg-gray-800 bg-opacity-50 dark:bg-gray-900 dark:bg-opacity-60">
+    <div className="fixed inset-0 z-20 flex items-center justify-center bg-gray-800 bg-opacity-50 dark:bg-gray-900 dark:bg-opacity-60">
       <div className="max-h-screen w-96 overflow-y-auto rounded border border-black bg-white p-6 shadow-lg dark:border-gray-700 dark:bg-gray-800">
         <form onSubmit={handleSubmit}>
           <h2 className="mb-5 text-2xl font-bold">{isEditMode ? 'Edit Task' : 'New Task'}</h2>

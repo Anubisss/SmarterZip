@@ -9,3 +9,5 @@ data:
   DATABASE_LOGGING_ENABLED: 'false'
   API_URL: 'http://web:3000/api'
   SIMULATION_MODE: 'false'
+  # The browser connects to this port, so it has to be the same as the nodePort of the agent service.
+  AGENT_PORT: '30614'

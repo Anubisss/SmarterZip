@@ -39,3 +39,7 @@ next-env.d.ts
 
 # configs
 config/*.json
+config/*.md
+
+# agent debug
+/lastGeminiRequest.json
